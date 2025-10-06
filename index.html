@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (HTTPS) -->
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2><i class="fa fa-map-marker">&nbsp;<span id="location">Loading...</span></i></h2>
+            <h6 id="whether">...</h6>
+            <h4><span id="temp"><sup>°</sup>C</span></h4>
+            <img src="" alt="" id="icon">
+            <button class="refresh"><i class="fa fa-refresh"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const link = "https://api.openweathermap.org/data/2.5/weather?q=Delhi&appid=620c8e0158ed5f63fe5f76798a881f79";
+
+        function fetchWeather() {
+            const request = new XMLHttpRequest();
+            request.open("GET", link, true);
+
+            request.onload = function () {
+                if (request.status >= 200 && request.status < 400) {
+                    let obj = JSON.parse(this.response);
+                    document.getElementById("whether").innerHTML = obj.weather[0].description;
+                    document.getElementById("location").innerHTML = obj.name;
+                    document.getElementById("temp").innerHTML = Math.round(obj.main.temp - 273.15) + "<sup>°</sup>C";
+                    document.getElementById("icon").src = "https://openweathermap.org/img/w/" + obj.weather[0].icon + ".png";
+                } else {
+                    console.log("City status is not available!");
+                }
+            };
+
+            request.onerror = function() {
+                console.log("Connection error");
+            };
+
+            request.send();
+        }
+
+        fetchWeather();
+
+        document.querySelector(".refresh").addEventListener("click", fetchWeather);
+    </script>
+</body>
+</html>
